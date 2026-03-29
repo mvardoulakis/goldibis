@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order a Brief — Gold Ibis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --page:#FAF8F4;--surface:#F3F0EA;--surface-2:#EBE7DC;--white:#FFFFFF;
+  --gold:#A97C2F;--gold-mid:#C9973A;--gold-deep:#7A5820;
+  --gold-faint:rgba(169,124,47,0.07);--gold-faint2:rgba(169,124,47,0.13);
+  --gold-border:rgba(169,124,47,0.22);
+  --green-faint:rgba(16,185,129,0.07);--green-border:rgba(16,185,129,0.2);
+  --amber-faint:rgba(195,130,20,0.07);--amber-border:rgba(195,130,20,0.22);
+  --red-faint:rgba(185,50,40,0.06);--red-border:rgba(185,50,40,0.2);
+  --text-1:#1C1A17;--text-2:#5A5549;--text-3:#9A9386;
+  --border:rgba(0,0,0,0.08);--border-2:rgba(0,0,0,0.13);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;
+  --r:10px;--rl:16px;--col:600px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--page);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,248,244,.93);backdrop-filter:blur(16px);border-bottom:.5px solid var(--border)}
+.ibis-mark{display:inline-flex;align-items:center;gap:11px;text-decoration:none}
+.ibis-wm{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--text-1);letter-spacing:.03em;line-height:1}
+.ibis-wm em{font-style:italic;color:var(--gold)}
+.ibis-sub{font-family:var(--sans);font-size:9px;color:var(--text-3);letter-spacing:1.8px;text-transform:uppercase;display:block;margin-top:2px}
+.nav-back{font-size:13px;color:var(--text-2);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--text-1)}
+
+.page-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 700px 400px at 90% 5%,rgba(169,124,47,.05) 0%,transparent 65%),
+             radial-gradient(ellipse 400px 300px at 5% 90%,rgba(169,124,47,.04) 0%,transparent 60%)}
+
+/* WRAP */
+.wrap{position:relative;z-index:1;max-width:var(--col);margin:0 auto;padding:88px 24px 100px}
+
+/* SLOT BANNER */
+.slot-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 18px;border-radius:var(--r);margin-bottom:36px;border:.5px solid var(--amber-border);background:var(--amber-faint)}
+.slot-banner.open{border-color:var(--green-border);background:var(--green-faint)}
+.slot-banner.full{border-color:var(--red-border);background:var(--red-faint)}
+.slot-left{display:flex;align-items:center;gap:11px}
+.sdots{display:flex;gap:4px}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--border-2)}
+.sdot.used{background:rgba(195,130,20,.8)}
+.sdot.used.last{background:rgba(185,50,40,.7)}
+.slot-banner.open .sdot.used{background:rgba(16,185,129,.8)}
+.slot-text{font-size:13px;color:var(--text-2)}
+.slot-text strong{color:var(--text-1);font-weight:500}
+.slot-resets{font-size:12px;color:var(--text-3)}
+
+/* PAGE HEADER */
+.page-hdr{margin-bottom:36px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--gold);opacity:.7}
+h1{font-family:var(--serif);font-size:42px;line-height:1.08;font-weight:500;color:var(--text-1);margin-bottom:10px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.page-sub{font-size:15px;color:var(--text-2);line-height:1.7;font-weight:300}
+
+/* CARD */
+.card{background:var(--white);border:.5px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:14px}
+.card-hdr{padding:20px 24px;border-bottom:.5px solid var(--border);background:var(--surface)}
+.card-hdr-title{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-3);font-weight:500}
+.card-body{padding:24px}
+
+/* VERTICAL SELECTOR */
+.vert-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vtab{padding:14px 16px;background:var(--surface);border:.5px solid var(--border);border-radius:var(--rl);cursor:pointer;transition:all .18s;text-align:left;font-family:var(--sans)}
+.vtab:hover{border-color:var(--gold-border);background:var(--gold-faint)}
+.vtab.active{border-color:var(--gold-border);border-width:1.5px;background:var(--gold-faint)}
+.vtab-icon{font-size:20px;margin-bottom:6px;display:block}
+.vtab-name{font-size:13px;font-weight:500;color:var(--text-1);display:block;margin-bottom:2px}
+.vtab-desc{font-size:11px;color:var(--text-3);line-height:1.4;display:block;font-weight:300}
+
+/* FIELDS */
+.fields{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--text-2);margin-bottom:6px}
+.req{color:var(--gold);margin-left:1px}
+.opt{color:var(--text-3);font-weight:400;margin-left:4px;font-size:11px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--surface);border:.5px solid var(--border);
+  border-radius:var(--r);padding:11px 14px;font-family:var(--sans);font-size:14px;
+  color:var(--text-1);outline:none;appearance:none;transition:border-color .2s,background .2s}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-3);font-size:13px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold-border);background:var(--white)}
+.field input.err,.field select.err{border-color:rgba(185,50,40,.4)}
+.ferr{font-size:11px;color:rgba(185,50,40,.8);margin-top:4px;display:none}
+.ferr.show{display:block}
+.fhint{font-size:11px;color:var(--text-3);margin-top:5px;line-height:1.5}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='rgba(90,85,73,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;cursor:pointer}
+.field select option{background:var(--white)}
+.field textarea{resize:vertical;line-height:1.6;min-height:80px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* PLATFORM CHECKBOXES */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.popt{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .15s;user-select:none}
+.popt:hover{border-color:var(--border-2)}
+.popt.on{border-color:var(--gold-border);background:var(--gold-faint)}
+.popt.over{opacity:.55;border-color:rgba(169,124,47,.25)}
+.popt.over .pchk{background:var(--gold-mid)!important;border-color:var(--gold-mid)!important;color:#fff!important}
+.popt input{display:none}
+.pchk{width:15px;height:15px;border-radius:4px;flex-shrink:0;border:.5px solid var(--border-2);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .15s}
+.popt.on .pchk{background:var(--gold);border-color:var(--gold);color:#fff}
+.pname{font-size:12px;color:var(--text-2)}
+.popt.on .pname,.popt.over .pname{color:var(--text-1)}
+
+/* UPSELL */
+.upsell{display:none;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:var(--r);background:var(--gold-faint);border:.5px solid var(--gold-border);margin-top:9px}
+.upsell.show{display:flex;animation:fadeUp .2s ease both}
+.upsell-body{flex:1;font-size:12px;color:var(--text-2);line-height:1.5}
+.upsell-body strong{color:var(--text-1);font-weight:500;display:block;margin-bottom:1px}
+.upsell-link{font-size:11px;color:var(--gold-deep);font-weight:500;text-decoration:underline;text-underline-offset:2px;cursor:pointer;margin-top:2px;display:inline-block}
+.upsell-x{font-size:17px;color:var(--text-3);cursor:pointer;line-height:1;flex-shrink:0;transition:color .15s}
+.upsell-x:hover{color:var(--text-2)}
+
+/* FOCUS QUESTION */
+.focus-wrap{background:var(--gold-faint);border:.5px solid var(--gold-border);border-radius:var(--rl);padding:16px 18px}
+.focus-lbl{font-size:12px;font-weight:500;color:var(--gold-deep);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.focus-wrap textarea{width:100%;background:transparent;border:none;padding:0;font-family:var(--sans);font-size:14px;color:var(--text-1);outline:none;resize:none;min-height:68px;line-height:1.6}
+.focus-wrap textarea::placeholder{color:var(--text-3);font-size:13px}
+.fexs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fex{font-size:11px;color:var(--text-3);padding:4px 10px;border:.5px solid var(--gold-border);border-radius:100px;cursor:pointer;transition:all .15s}
+.fex:hover{color:var(--gold-deep);background:var(--white)}
+
+/* ORDER SUMMARY */
+.summary{background:var(--surface);border:.5px solid var(--border);border-radius:var(--rl);padding:18px 20px;margin-bottom:14px}
+.sum-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;padding-bottom:14px;border-bottom:.5px solid var(--border)}
+.sum-name{font-size:15px;font-weight:500;color:var(--text-1);margin-bottom:2px}
+.sum-desc{font-size:13px;color:var(--text-2);font-weight:300}
+.sum-price{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--text-1);line-height:1;flex-shrink:0}
+.sum-price sup{font-size:16px;font-weight:400;vertical-align:top;margin-top:5px;display:inline-block}
+.sum-includes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sum-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);font-weight:300}
+.sum-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;opacity:.8}
+.sum-upgrade{margin-top:12px;padding-top:12px;border-top:.5px solid var(--border);font-size:12px;color:var(--text-3);line-height:1.5}
+.sum-upgrade a{color:var(--gold-deep);text-decoration:underline;text-underline-offset:2px}
+
+/* MONTHLY OPT-IN */
+.monthly-opt{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;background:var(--white);border:.5px solid var(--border);border-radius:var(--r);cursor:pointer;margin-bottom:20px}
+.monthly-opt input{width:auto;margin-top:3px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+.mo-text{font-size:13px;color:var(--text-2);line-height:1.5;font-weight:300}
+.mo-text strong{color:var(--text-1);font-weight:500;display:block;margin-bottom:1px}
+
+/* SUBMIT */
+.btn-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;padding:15px;border-radius:var(--r);background:var(--gold);color:#fff;border:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:500;transition:all .15s}
+.btn-submit:hover{background:var(--gold-deep);transform:translateY(-1px)}
+.btn-submit.loading{opacity:.65;cursor:not-allowed;transform:none}
+.submit-note{font-size:12px;color:var(--text-3);text-align:center;margin-top:11px;line-height:1.6}
+
+/* WAITLIST */
+.waitlist-card{background:var(--white);border:.5px solid var(--border);border-radius:var(--rl);padding:44px 32px;text-align:center;display:none}
+.waitlist-card h2{font-family:var(--serif);font-size:26px;color:var(--text-1);margin-bottom:10px}
+.waitlist-card p{font-size:14px;color:var(--text-2);line-height:1.7;margin-bottom:24px;font-weight:300}
+
+/* SUCCESS */
+.success-card{background:var(--white);border:.5px solid var(--border);border-radius:var(--rl);padding:52px 32px;text-align:center;display:none}
+.suc-circle{width:52px;height:52px;border-radius:50%;background:var(--green-faint);border:.5px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 18px}
+.success-card h2{font-family:var(--serif);font-size:26px;color:var(--text-1);margin-bottom:10px}
+.success-card p{font-size:14px;color:var(--text-2);line-height:1.7;margin-bottom:22px;font-weight:300}
+.suc-detail{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px 16px;margin:0 auto 24px;text-align:left;max-width:400px}
+.suc-row{display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:.5px solid var(--border)}
+.suc-row:last-child{border-bottom:none}
+.suc-row .k{color:var(--text-3)}
+.suc-row .v{color:var(--text-2);font-weight:500;max-width:60%;text-align:right}
+.wn{text-align:left;max-width:400px;margin:0 auto 24px}
+.wn-lbl{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;font-weight:500}
+.wn-item{display:flex;gap:10px;margin-bottom:10px;font-size:13px;color:var(--text-2);line-height:1.5;font-weight:300}
+.wn-n{width:19px;height:19px;border-radius:50%;flex-shrink:0;background:var(--gold-faint);border:.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:var(--gold);margin-top:1px}
+.back-link{font-size:13px;color:var(--text-3);text-decoration:none;border:.5px solid var(--border);padding:9px 20px;border-radius:var(--r);display:inline-block;transition:all .15s}
+.back-link:hover{color:var(--text-2);border-color:var(--border-2)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  nav{padding:14px 18px}
+  .wrap{padding:82px 16px 80px}
+  h1{font-size:34px}
+  .vert-tabs{grid-template-columns:1fr}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .sum-includes{grid-template-columns:1fr}
+  .sum-top{flex-direction:column;gap:8px}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .3s ease both}
+.vertical-fields{animation:fadeUp .25s ease both}
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+
+<nav>
+  <a href="index.html" class="ibis-mark">
+    <img src="goldibis-logo.png" alt="Gold Ibis" style="height:34px;width:auto">
+    <div>
+      <div class="ibis-wm">Gold <em>Ibis</em></div>
+      <div class="ibis-sub">powered by Promptly</div>
+    </div>
+  </a>
+  <a href="index.html" class="nav-back">← Back to site</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- SLOT BANNER -->
+  <div class="slot-banner" id="slotBanner">
+    <div class="slot-left">
+      <div class="sdots" id="slotDots"></div>
+      <div class="slot-text"><strong id="slotText">6 of 10 slots remaining</strong> this week</div>
+    </div>
+    <div class="slot-resets">Resets Monday · Week of March 31</div>
+  </div>
+
+  <!-- MAIN FORM -->
+  <div id="mainForm">
+
+    <div class="page-hdr">
+      <div class="eyebrow">Snapshot Brief</div>
+      <h1>Order your <em>brief</em></h1>
+      <p class="page-sub">Fill in the details below and we'll have an analyst-reviewed brief in your inbox within 48 hours.</p>
+    </div>
+
+    <!-- STEP 1 — BUSINESS TYPE -->
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-title">What kind of business?</div></div>
+      <div class="card-body">
+        <div class="vert-tabs">
+          <button class="vtab active" onclick="setVertical('location')" id="vt-location">
+            <span class="vtab-icon">📍</span>
+            <span class="vtab-name">Physical location</span>
+            <span class="vtab-desc">Hotel, restaurant, retail, spa, attraction</span>
+          </button>
+          <button class="vtab" onclick="setVertical('product')" id="vt-product">
+            <span class="vtab-icon">📦</span>
+            <span class="vtab-name">Product or brand</span>
+            <span class="vtab-desc">CPG, ecommerce, food &amp; bev, beauty</span>
+          </button>
+          <button class="vtab" onclick="setVertical('digital')" id="vt-digital">
+            <span class="vtab-icon">💻</span>
+            <span class="vtab-name">Software or service</span>
+            <span class="vtab-desc">SaaS, app, agency, professional services</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 — VERTICAL FIELDS (swaps based on selection) -->
+
+    <!-- LOCATION FIELDS -->
+    <div class="card vertical-fields" id="fields-location">
+      <div class="card-hdr"><div class="card-hdr-title">Your location</div></div>
+      <div class="card-body">
+        <div class="fields">
+          <div class="row-2">
+            <div class="field">
+              <label>Business name <span class="req">*</span></label>
+              <input type="text" id="loc-name" placeholder="e.g. The Willow Inn, Café Lune">
+              <div class="ferr" id="e-loc-name">Required</div>
+            </div>
+            <div class="field">
+              <label>Business type <span class="req">*</span></label>
+              <select id="loc-type" onchange="updatePlatforms()">
+                <option value="" disabled selected>Select type</option>
+                <option value="hotel">Hotel or resort</option>
+                <option value="bnb">B&amp;B or inn</option>
+                <option value="restaurant">Restaurant or café</option>
+                <option value="qsr">QSR / fast casual</option>
+                <option value="bar">Bar or nightlife</option>
+                <option value="retail">Retail store</option>
+                <option value="spa">Spa or wellness</option>
+                <option value="attraction">Attraction or experience</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="ferr" id="e-loc-type">Required</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Website <span class="opt">(optional)</span></label>
+            <input type="url" id="loc-website" placeholder="https://yourbusiness.com">
+            <div class="fhint">Helps us find your listings faster.</div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>City <span class="req">*</span></label>
+              <input type="text" id="loc-city" placeholder="e.g. Charleston">
+              <div class="ferr" id="e-loc-city">Required</div>
+            </div>
+            <div class="field">
+              <label>State <span class="req">*</span></label>
+              <input type="text" id="loc-state" placeholder="e.g. SC">
+              <div class="ferr" id="e-loc-state">Required</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT FIELDS -->
+    <div class="card vertical-fields" id="fields-product" style="display:none">
+      <div class="card-hdr"><div class="card-hdr-title">Your product or brand</div></div>
+      <div class="card-body">
+        <div class="fields">
+          <div class="row-2">
+            <div class="field">
+              <label>Brand or product name <span class="req">*</span></label>
+              <input type="text" id="prod-name" placeholder="e.g. Bloom Candle Co., Harvest Oats">
+              <div class="ferr" id="e-prod-name">Required</div>
+            </div>
+            <div class="field">
+              <label>What do you sell? <span class="req">*</span></label>
+              <input type="text" id="prod-offer" placeholder="e.g. soy candles, organic granola">
+              <div class="ferr" id="e-prod-offer">Required</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Website <span class="opt">(optional)</span></label>
+            <input type="url" id="prod-website" placeholder="https://yourbrand.com">
+            <div class="fhint">Helps us find your listings faster.</div>
+          </div>
+          <div class="row-3">
+            <div class="field">
+              <label>City <span class="req">*</span></label>
+              <input type="text" id="prod-city" placeholder="e.g. Austin">
+              <div class="ferr" id="e-prod-city">Required</div>
+            </div>
+            <div class="field">
+              <label>State <span class="req">*</span></label>
+              <input type="text" id="prod-state" placeholder="e.g. TX">
+              <div class="ferr" id="e-prod-state">Required</div>
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <select id="prod-cat">
+                <option value="" disabled selected>Select</option>
+                <option value="food">Food &amp; beverage</option>
+                <option value="beauty">Beauty &amp; personal care</option>
+                <option value="home">Home &amp; lifestyle</option>
+                <option value="apparel">Apparel &amp; accessories</option>
+                <option value="health">Health &amp; wellness</option>
+                <option value="pet">Pet products</option>
+                <option value="baby">Baby &amp; kids</option>
+                <option value="tech">Consumer electronics</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Specific product or SKU to focus on <span class="opt">(optional — leave blank to analyze full catalog)</span></label>
+            <input type="text" id="prod-sku" placeholder="e.g. Lavender + Cedar 8oz, starter bundle, v2 formula">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIGITAL FIELDS -->
+    <div class="card vertical-fields" id="fields-digital" style="display:none">
+      <div class="card-hdr"><div class="card-hdr-title">Your software or service</div></div>
+      <div class="card-body">
+        <div class="fields">
+          <div class="row-2">
+            <div class="field">
+              <label>Product or company name <span class="req">*</span></label>
+              <input type="text" id="dig-name" placeholder="e.g. Fieldwork, Crane Legal">
+              <div class="ferr" id="e-dig-name">Required</div>
+            </div>
+            <div class="field">
+              <label>What does it do? <span class="req">*</span></label>
+              <input type="text" id="dig-offer" placeholder="e.g. project management for construction teams">
+              <div class="ferr" id="e-dig-offer">Required</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Website <span class="opt">(optional)</span></label>
+            <input type="url" id="dig-website" placeholder="https://yourproduct.com">
+            <div class="fhint">Helps us find your listings faster.</div>
+          </div>
+          <div class="row-3">
+            <div class="field">
+              <label>City <span class="req">*</span></label>
+              <input type="text" id="dig-city" placeholder="e.g. New York">
+              <div class="ferr" id="e-dig-city">Required</div>
+            </div>
+            <div class="field">
+              <label>State <span class="req">*</span></label>
+              <input type="text" id="dig-state" placeholder="e.g. NY">
+              <div class="ferr" id="e-dig-state">Required</div>
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <select id="dig-type">
+                <option value="" disabled selected>Select</option>
+                <option value="saas">SaaS / web app</option>
+                <option value="mobile">Mobile app</option>
+                <option value="agency">Agency or consultancy</option>
+                <option value="services">Professional services</option>
+                <option value="marketplace">Marketplace or platform</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATFORMS -->
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-title">Review platforms <span style="color:var(--text-3);font-weight:400;letter-spacing:0;text-transform:none;font-size:11px;margin-left:8px">— up to 3 for Snapshot</span></div></div>
+      <div class="card-body">
+        <div class="pgrid" id="platformGrid">
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Google</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">TripAdvisor</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Yelp</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Booking.com</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Expedia</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">OpenTable</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Amazon</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Trustpilot</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">G2</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Capterra</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">App Store</span></div>
+          <div class="popt" onclick="togP(this)"><input type="checkbox"><div class="pchk"></div><span class="pname">Google Play</span></div>
+        </div>
+        <div class="ferr" id="e-platforms" style="margin-top:8px">Select at least one platform.</div>
+        <div class="upsell" id="platformUpsell">
+          <div class="upsell-body">
+            <strong>Snapshot covers up to 3 platforms</strong>
+            Need deeper coverage across more platforms? We'd love to scope something custom.
+            <span class="upsell-link" onclick="window.open('index.html#contact','_blank')">Get in touch →</span>
+          </div>
+          <span class="upsell-x" onclick="dismissUpsell('platformUpsell')">×</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME PERIOD -->
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-title">Time period</div></div>
+      <div class="card-body">
+        <div class="row-2" id="periodGrid">
+          <label class="popt on" onclick="setPeriod(this,'1mo')"><input type="radio" name="period" value="1mo"><div class="pchk">✓</div><span class="pname">1 month</span></label>
+          <label class="popt" onclick="setPeriod(this,'3mo')"><input type="radio" name="period" value="3mo"><div class="pchk"></div><span class="pname">3 months</span></label>
+          <label class="popt" onclick="setPeriod(this,'6mo')"><input type="radio" name="period" value="6mo"><div class="pchk"></div><span class="pname">6 months</span></label>
+          <label class="popt" onclick="setPeriod(this,'1yr')"><input type="radio" name="period" value="1yr"><div class="pchk"></div><span class="pname">1 year</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOCUS QUESTION -->
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-title">Focus question <span style="color:var(--text-3);font-weight:400;letter-spacing:0;text-transform:none;font-size:11px;margin-left:8px">— optional</span></div></div>
+      <div class="card-body">
+        <div class="focus-wrap">
+          <div class="focus-lbl">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Is there a specific question you want this brief to answer?
+          </div>
+          <textarea id="focusQ" placeholder="The more specific you are, the more targeted the analysis..."></textarea>
+          <div class="fexs" id="focusExamples"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card">
+      <div class="card-hdr"><div class="card-hdr-title">Where should we send the brief?</div></div>
+      <div class="card-body">
+        <div class="fields">
+          <div class="row-3">
+            <div class="field">
+              <label>Your name <span class="req">*</span></label>
+              <input type="text" id="contactName" placeholder="Your name" autocomplete="name">
+              <div class="ferr" id="e-contactName">Required</div>
+            </div>
+            <div class="field" style="grid-column:span 2">
+              <label>Work email — brief delivered here <span class="req">*</span></label>
+              <input type="email" id="contactEmail" placeholder="you@yourbusiness.com" autocomplete="email">
+              <div class="ferr" id="e-contactEmail">Please enter a valid email address</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY + SUBMIT -->
+    <div class="summary">
+      <div class="sum-top">
+        <div>
+          <div class="sum-name">Snapshot — 12-page intelligence brief</div>
+          <div class="sum-desc">Delivered within 48 hours · Human analyst reviewed</div>
+        </div>
+        <div class="sum-price"><sup>$</sup>29</div>
+      </div>
+      <div class="sum-includes">
+        <div class="sum-item"><div class="sum-dot"></div>1 location or listing</div>
+        <div class="sum-item"><div class="sum-dot"></div>Up to 3 platforms</div>
+        <div class="sum-item"><div class="sum-dot"></div>Up to 500 most recent reviews</div>
+        <div class="sum-item"><div class="sum-dot"></div>Industry benchmark included</div>
+      </div>
+      <div class="sum-upgrade">Want deeper coverage, recurring analysis, or custom insights? <a href="index.html#contact" target="_blank">Get in touch and let's scope something together.</a></div>
+    </div>
+
+    <label class="monthly-opt">
+      <input type="checkbox" id="monthlyQ">
+      <div class="mo-text">
+        <strong>I'm interested in ongoing or custom intelligence</strong>
+        If you'd like to explore deeper coverage, recurring briefs, or a custom engagement — check this and we'll follow up after your brief arrives.
+      </div>
+    </label>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+      Submit &amp; proceed to payment
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 2L11 13M22 2l-7 19-4-9-9-4 19-7z"/></svg>
+    </button>
+    <p class="submit-note">Payment via Stripe · Brief in your inbox within 48 hours · Questions? hello@goldibis.io</p>
+
+  </div><!-- /mainForm -->
+
+  <!-- WAITLIST -->
+  <div class="waitlist-card" id="waitlistCard">
+    <div style="font-size:30px;margin-bottom:14px">⏳</div>
+    <h2>Fully booked this week</h2>
+    <p>We cap briefs at 10 per week so every one gets the attention it deserves. Leave your email and we'll reach out when Monday's slots open.</p>
+    <div class="fields" style="max-width:360px;margin:0 auto">
+      <div class="field"><label>Email address</label><input type="email" id="waitlistEmail" placeholder="you@yourbusiness.com"></div>
+      <div class="field"><label>Business name <span class="opt">(optional)</span></label><input type="text" id="waitlistBiz" placeholder="Helps us prioritize your slot"></div>
+      <button class="btn-submit" onclick="joinWaitlist()">Join the waitlist</button>
+      <p class="submit-note">We'll email you Sunday evening when Monday's slots open.</p>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-card" id="successCard">
+    <div class="suc-circle">✓</div>
+    <h2>Brief ordered — you're confirmed</h2>
+    <p>We're on it. Your brief goes into our queue and will be reviewed by a Gold Ibis analyst before it ships.</p>
+    <div class="suc-detail" id="sucDetail"></div>
+    <div class="wn">
+      <div class="wn-lbl">What happens next</div>
+      <div class="wn-item"><div class="wn-n">1</div><span>We pull every accessible review from your selected platforms — typically 2–4 hours</span></div>
+      <div class="wn-item"><div class="wn-n">2</div><span>AI generates the draft — sentiment, friction themes, revenue leakage, industry benchmark</span></div>
+      <div class="wn-item"><div class="wn-n">3</div><span>A Gold Ibis analyst reviews every finding before your brief ships</span></div>
+    </div>
+    <a href="index.html" class="back-link">← Back to Gold Ibis</a>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── SLOTS ──
+const TOTAL=10, USED=4, remaining=TOTAL-USED;
+(function(){
+  const dots=document.getElementById('slotDots');
+  for(let i=0;i<TOTAL;i++){
+    const d=document.createElement('div');
+    d.className='sdot'+(i<USED?(i===USED-1&&remaining<=2?' used last':' used'):'');
+    dots.appendChild(d);
+  }
+  const b=document.getElementById('slotBanner'),t=document.getElementById('slotText');
+  if(remaining<=0){
+    b.className='slot-banner full';t.innerHTML='Fully booked this week';
+    document.getElementById('mainForm').style.display='none';
+    document.getElementById('waitlistCard').style.display='block';
+  } else if(remaining<=3){
+    t.innerHTML='<strong>'+remaining+' of '+TOTAL+' slots remaining</strong> this week — filling fast';
+  } else {
+    b.className='slot-banner open';
+    t.innerHTML='<strong>'+remaining+' of '+TOTAL+' slots remaining</strong> this week';
+  }
+})();
+
+// ── STATE ──
+let currentVertical='location';
+let currentPeriod='1mo';
+
+// ── VERTICAL CONFIG ──
+const platDefaults={
+  location:['Google','TripAdvisor','Yelp'],
+  product: ['Amazon','Google','Trustpilot'],
+  digital: ['G2','Trustpilot','Capterra']
+};
+const focusExamples={
+  location:['Why did our ratings drop?','Are recent changes showing up?','What\'s hurting repeat visits?','Weekend vs. weekday patterns','Seasonal trend analysis'],
+  product: ['New product reception','Packaging feedback','Quality vs. price perception','Shipping & delivery issues','Recent formula or design change'],
+  digital: ['Feature satisfaction trends','Why did our ratings drop?','Onboarding friction','Support quality feedback','Recent release reception']
+};
+
+// ── VERTICAL SWITCH ──
+function setVertical(v){
+  currentVertical=v;
+  // Update tabs
+  document.querySelectorAll('.vtab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('vt-'+v).classList.add('active');
+  // Show correct fields
+  ['location','product','digital'].forEach(k=>{
+    const el=document.getElementById('fields-'+k);
+    el.style.display=k===v?'block':'none';
+  });
+  // Update platforms
+  updatePlatforms();
+  // Update focus examples
+  document.getElementById('focusExamples').innerHTML=
+    (focusExamples[v]||[]).map(t=>`<span class="fex" onclick="addFocus(this)">${t}</span>`).join('');
+}
+
+// ── PLATFORMS ──
+const PLATFORM_CAP=3;
+function updatePlatforms(){
+  const defaults=platDefaults[currentVertical]||['Google'];
+  document.querySelectorAll('.popt').forEach(opt=>{
+    const name=opt.querySelector('.pname').textContent;
+    const on=defaults.includes(name);
+    opt.classList.toggle('on',on);
+    opt.classList.remove('over');
+    opt.querySelector('.pchk').textContent=on?'✓':'';
+    const inp=opt.querySelector('input');
+    if(inp.type==='checkbox') inp.checked=on;
+  });
+  const pu=document.getElementById('platformUpsell');
+  pu.classList.remove('show');pu.style.display='';
+  checkPlatformCap();
+}
+function togP(el){
+  el.classList.toggle('on');
+  const on=el.classList.contains('on');
+  el.querySelector('.pchk').textContent=on?'✓':'';
+  el.querySelector('input').checked=on;
+  checkPlatformCap();
+  hide('e-platforms');
+  return false;
+}
+function checkPlatformCap(){
+  const sel=[...document.querySelectorAll('#platformGrid .popt.on')];
+  sel.forEach((el,i)=>el.classList.toggle('over',i>=PLATFORM_CAP));
+  if(sel.length>PLATFORM_CAP) document.getElementById('platformUpsell').classList.add('show');
+}
+
+// ── TIME PERIOD ──
+function setPeriod(el,val){
+  document.querySelectorAll('#periodGrid .popt').forEach(p=>{
+    p.classList.remove('on');
+    p.querySelector('.pchk').textContent='';
+  });
+  el.classList.add('on');
+  el.querySelector('.pchk').textContent='✓';
+  currentPeriod=val;
+}
+
+// ── FOCUS ──
+function addFocus(el){
+  const ta=document.getElementById('focusQ');
+  ta.value=ta.value?ta.value+' '+el.textContent:el.textContent;
+  ta.focus();
+}
+
+// ── UPSELL ──
+function dismissUpsell(id){const el=document.getElementById(id);if(el){el.classList.remove('show');el.style.display='none';}}
+
+// ── VALIDATION ──
+function validate(){
+  let ok=true;
+  const v=currentVertical;
+  if(v==='location') ok=req('loc-name')&req('loc-city')&req('loc-state')&req('loc-type')&&ok;
+  if(v==='product')  ok=req('prod-name')&req('prod-offer')&req('prod-city')&req('prod-state')&&ok;
+  if(v==='digital')  ok=req('dig-name')&req('dig-offer')&req('dig-city')&req('dig-state')&&ok;
+  const plats=document.querySelectorAll('#platformGrid .popt.on');
+  if(!plats.length){show('e-platforms');ok=false;}else hide('e-platforms');
+  ok=req('contactName')&&ok;
+  const em=val('contactEmail');
+  if(!em||!em.includes('@')||!em.includes('.')){mark('contactEmail',true);show('e-contactEmail');ok=false;}
+  else{mark('contactEmail',false);hide('e-contactEmail');}
+  return !!ok;
+}
+function req(id){if(!val(id)){mark(id,true);show('e-'+id);return false;}mark(id,false);hide('e-'+id);return true;}
+function val(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function mark(id,err){const el=document.getElementById(id);if(el)el.classList.toggle('err',err);}
+function show(id){const el=document.getElementById(id);if(el)el.style.display='block';}
+function hide(id){const el=document.getElementById(id);if(el)el.style.display='none';}
+['loc-name','loc-city','loc-state','prod-name','prod-offer','prod-city','prod-state','dig-name','dig-offer','dig-city','dig-state','contactName','contactEmail'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('input',()=>{mark(id,false);hide('e-'+id);});
+});
+
+// ── SUBMIT ──
+function buildData(){
+  const v=currentVertical;
+  const platforms=[...document.querySelectorAll('#platformGrid .popt.on:not(.over)')].map(e=>e.querySelector('.pname').textContent);
+  const base={vertical:v,platforms,period:currentPeriod,focusQ:val('focusQ'),name:val('contactName'),email:val('contactEmail'),monthlyInterest:document.getElementById('monthlyQ').checked,submittedAt:new Date().toISOString()};
+  if(v==='location') Object.assign(base,{bizName:val('loc-name'),bizType:val('loc-type'),city:val('loc-city'),state:val('loc-state'),website:val('loc-website')});
+  if(v==='product')  Object.assign(base,{bizName:val('prod-name'),offer:val('prod-offer'),city:val('prod-city'),state:val('prod-state'),category:val('prod-cat'),sku:val('prod-sku'),website:val('prod-website')});
+  if(v==='digital')  Object.assign(base,{bizName:val('dig-name'),offer:val('dig-offer'),city:val('dig-city'),state:val('dig-state'),digType:val('dig-type'),website:val('dig-website')});
+  return base;
+}
+function submitForm(){
+  if(!validate())return;
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='Processing...';btn.classList.add('loading');
+  const data=buildData();
+  console.log('Order:',data);
+  // TODO: POST to Formspree / Netlify Forms, then redirect to Stripe $29 link
+
+  const pLabels={'1mo':'Last 1 month','3mo':'Last 3 months','6mo':'Last 6 months','1yr':'Last 1 year'};
+  const vLabels={'location':'Physical location','product':'Product / brand','digital':'Software or service'};
+  setTimeout(()=>{
+    document.getElementById('mainForm').style.display='none';
+    const sc=document.getElementById('successCard');
+    sc.style.display='block';sc.style.animation='fadeUp .4s ease both';
+    window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('sucDetail').innerHTML=`
+      <div class="suc-row"><span class="k">Business</span><span class="v">${data.bizName}</span></div>
+      <div class="suc-row"><span class="k">Type</span><span class="v">${vLabels[data.vertical]}</span></div>
+      <div class="suc-row"><span class="k">Platforms</span><span class="v">${data.platforms.join(', ')}</span></div>
+      <div class="suc-row"><span class="k">Time period</span><span class="v">${pLabels[data.period]}</span></div>
+      <div class="suc-row"><span class="k">Delivering to</span><span class="v">${data.email}</span></div>
+      <div class="suc-row"><span class="k">Expected delivery</span><span class="v">Within 48 hours</span></div>
+      <div class="suc-row"><span class="k">Amount</span><span class="v">$29</span></div>`;
+  },900);
+}
+
+// ── WAITLIST ──
+function joinWaitlist(){
+  const email=document.getElementById('waitlistEmail').value.trim();
+  if(!email||!email.includes('@'))return;
+  document.getElementById('waitlistCard').innerHTML=`<div style="padding:12px 0"><div style="font-size:28px;margin-bottom:14px">✓</div><h2 style="font-family:var(--serif);font-size:24px;color:var(--text-1);margin-bottom:10px">You're on the list</h2><p style="font-size:14px;color:var(--text-2);line-height:1.7;font-weight:300">We'll email you Sunday evening when Monday's slots open.</p></div>`;
+}
+
+// ── INIT ──
+setVertical('location');
+</script>
+</body>
+</html>
